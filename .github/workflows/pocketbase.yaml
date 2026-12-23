@@ -6,7 +6,7 @@ on:
       tag:
         description: 'Pocketbase Version'
         required: true
-        default: ''
+        default: '0.40.6'
 
 permissions:
   contents: read
@@ -49,7 +49,7 @@ jobs:
           push: true
           outputs: type=image,name=ghcr.io/${{ github.repository_owner }}/pocketbase,push-by-digest=true,name-canonical=true
           build-args: |
-            PB_VERSION=${{ github.event.inputs.tag }}
+            PB_VERSION=${{ github.event.inputs.tag || '0.40.6' }}
           cache-from: type=gha,scope=${{ matrix.platform }}
           cache-to: type=gha,mode=max,scope=${{ matrix.platform }}
 
@@ -94,5 +94,5 @@ jobs:
         working-directory: /tmp/digests
         run: |
           docker buildx imagetools create \
-            -t ghcr.io/${{ github.repository_owner }}/pocketbase:${{ github.event.inputs.tag }} \
+            -t ghcr.io/${{ github.repository_owner }}/pocketbase:${{ github.event.inputs.tag || '0.40.6' }} \
             $(printf 'ghcr.io/${{ github.repository_owner }}/pocketbase@sha256:%s ' *)
